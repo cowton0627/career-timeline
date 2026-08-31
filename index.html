@@ -1,0 +1,296 @@
+<title>鄭淳澧 專案成就</title>
+<style>
+:root{
+  --ground:#F4F5F7; --surface:#FFFFFF; --surface-2:#FAFBFC;
+  --ink:#14171C; --ink-2:#49515F; --muted:#79828F;
+  --rule:#E1E4EA; --rule-strong:#CDD2DA;
+  --s1:#2563EB; --s2:#C2610F; --s3:#00998A;
+  --s1-soft:rgba(37,99,235,.13); --s2-soft:rgba(194,97,15,.13); --s3-soft:rgba(0,153,138,.13);
+  --ctx:#9AA3B0; --ctx-soft:rgba(154,163,176,.16);
+  --shadow:0 1px 2px rgba(20,23,28,.05), 0 8px 24px -12px rgba(20,23,28,.14);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0F1115; --surface:#171A20; --surface-2:#1C2027;
+  --ink:#E9EBEF; --ink-2:#A6AEBA; --muted:#757E8B;
+  --rule:#262B33; --rule-strong:#343A44;
+  --s1:#4E86E8; --s2:#CC7A22; --s3:#0AA88F;
+  --s1-soft:rgba(78,134,232,.18); --s2-soft:rgba(204,122,34,.18); --s3-soft:rgba(10,168,143,.18);
+  --ctx:#6B7482; --ctx-soft:rgba(107,116,130,.20);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}}
+:root[data-theme="dark"]{
+  --ground:#0F1115; --surface:#171A20; --surface-2:#1C2027;
+  --ink:#E9EBEF; --ink-2:#A6AEBA; --muted:#757E8B;
+  --rule:#262B33; --rule-strong:#343A44;
+  --s1:#4E86E8; --s2:#CC7A22; --s3:#0AA88F;
+  --s1-soft:rgba(78,134,232,.18); --s2-soft:rgba(204,122,34,.18); --s3-soft:rgba(10,168,143,.18);
+  --ctx:#6B7482; --ctx-soft:rgba(107,116,130,.20);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"PingFang TC","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.disp{font-family:"Avenir Next Condensed","Helvetica Neue","PingFang TC",sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+header{padding:72px 0 44px}
+.who{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+h1{font-family:"Avenir Next Condensed","Helvetica Neue","PingFang TC",sans-serif;
+  font-size:clamp(34px,5.4vw,54px);line-height:1.12;margin:0 0 20px;font-weight:600;
+  letter-spacing:-.008em;text-wrap:balance;max-width:19ch}
+.lede{font-size:17px;color:var(--ink-2);margin:0;max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:14px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.01em}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+section{padding:50px 0;border-top:1px solid var(--rule)}
+h2{font-family:"Avenir Next Condensed","Helvetica Neue","PingFang TC",sans-serif;
+  font-size:25px;font-weight:600;margin:0 0 6px;letter-spacing:-.005em}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 26px;max-width:62ch}
+
+/* timeline */
+.chartbox{background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:22px 0 8px}
+.scroller{overflow-x:auto;padding:0 22px}
+.chart{min-width:740px;position:relative}
+.axis{position:relative;height:22px;margin-left:150px;border-bottom:1px solid var(--rule-strong)}
+.ytick{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule);padding-left:6px;font-size:11.5px;color:var(--muted)}
+.grid{position:absolute;top:22px;bottom:20px;left:150px;right:0;pointer-events:none}
+.gline{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
+.lanes{padding-top:14px}
+.lane{display:flex;align-items:center;height:46px}
+.lname{width:150px;flex:none;padding-right:16px;font-size:12.5px;line-height:1.35;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.track{position:relative;flex:1;height:46px}
+.bar{position:absolute;top:50%;transform:translateY(-50%);height:15px;border-radius:4px}
+.bar.ctx{height:8px;border-radius:3px;background:var(--ctx-soft);border:1px solid var(--ctx)}
+.dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);
+  border:2px solid var(--surface);cursor:pointer;padding:0}
+.dot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tip{position:absolute;z-index:5;background:var(--ink);color:var(--ground);padding:7px 11px;border-radius:6px;
+  font-size:12px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .12s;max-width:270px;
+  box-shadow:0 6px 20px -6px rgba(0,0,0,.45)}
+.tip.on{opacity:1}
+.tip .d{display:block;font-size:10.5px;opacity:.7;letter-spacing:.06em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 22px 6px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:7px}
+.swatch{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* projects */
+.proj{background:var(--surface);border:1px solid var(--rule);border-radius:11px;box-shadow:var(--shadow);
+  padding:28px 30px;margin-bottom:20px;border-top:3px solid var(--pc)}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.phead h3{font-size:20px;margin:0;font-weight:600;letter-spacing:-.005em}
+.pdate{font-size:13px;color:var(--pc);letter-spacing:.02em}
+.pdur{font-size:12px;color:var(--muted)}
+.pctx{color:var(--muted);font-size:13px;margin:0 0 22px;max-width:64ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;gap:22px}}
+.blk h4{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.blk ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+.blk li::marker{color:var(--pc)}
+.blk li b{color:var(--ink);font-weight:600}
+.mile{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+.mile li{display:flex;gap:12px;font-size:13.5px;color:var(--ink-2);align-items:baseline}
+.mile time{flex:none;width:62px;color:var(--muted);font-size:12px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
+.chip{font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--surface-2);
+  border:1px solid var(--rule-strong);color:var(--ink-2)}
+.chip.k{border-color:var(--pc);color:var(--pc)}
+
+/* capability */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.cap{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px;box-shadow:var(--shadow)}
+.cap h4{font-size:13px;margin:0 0 12px;font-weight:600}
+.cap ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+footer{padding:38px 0 70px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--rule)}
+footer a{color:var(--ink-2)}
+@media (max-width:640px){.wrap{padding:0 18px}header{padding:48px 0 32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="who disp">鄭淳澧　ChunLi Cheng　·　iOS / Mobile IoT Engineer</p>
+  <h1>智慧家電產品線的 Mobile 與 IoT 整合</h1>
+  <p class="lede">2023–2026 於研能科技 MicroJet · 加我科技 addwii，負責 iOS 開發與 App、Backend、Router、IoT 裝置之間的整合。橫跨中控架構與直連架構兩代產品，並承擔裝置通訊基礎建設與雙平台版本交付流程。</p>
+  <div class="stats">
+    <div class="stat"><b class="mono">2</b><span>代產品架構</span></div>
+    <div class="stat"><b class="mono">3</b><span>條並行職責</span></div>
+    <div class="stat"><b class="mono">550+</b><span>Swift 檔（兩代合計）</span></div>
+    <div class="stat"><b class="mono">4</b><span>協作團隊介面</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>時間軸</h2>
+  <p class="sub">三條職責並行推進。灰色為前一代產品與架構評估期，用來對照世代更替的時間點。滑過或用鍵盤 Tab 檢視里程碑。</p>
+  <div class="chartbox">
+    <div class="scroller"><div class="chart" id="chart"></div></div>
+    <div class="legend mono" id="legend"></div>
+  </div>
+</section>
+
+<section>
+  <h2>專案</h2>
+  <p class="sub">產品線為加我科技 addwii Clean Room 系列 —— 由中控主機、Router、空氣品質偵測器與新風機組成的家用潔淨空間系統。</p>
+  <div id="projects"></div>
+</section>
+
+<section>
+  <h2>技術能力</h2>
+  <p class="sub">以下皆為專案中實際使用、而非僅接觸過的項目。</p>
+  <div class="caps">
+    <div class="cap"><h4>Mobile（iOS）</h4><ul>
+      <li>Swift · UIKit · Storyboard / 程式化佈局</li>
+      <li>Swift Concurrency（async/await）</li>
+      <li>Codable · URLSession · 泛型 API 層</li>
+      <li>XCTest · Swift Testing</li>
+      <li>DGCharts 資料視覺化</li>
+    </ul></div>
+    <div class="cap"><h4>裝置通訊</h4><ul>
+      <li>CoreBluetooth：掃描、連線、配對、廣播封包解析</li>
+      <li>BLE 佈建旗標與配網流程</li>
+      <li>WebSocket（Starscream）即時狀態同步</li>
+      <li>Modbus RTU / RS-485 中控與設備介接</li>
+    </ul></div>
+    <div class="cap"><h4>雲端與 IoT</h4><ul>
+      <li>AWS IoT Core · MQTT Topic 與 Payload 設計</li>
+      <li>Device Shadow · IoT Jobs</li>
+      <li>X.509 裝置憑證、Provisioning 與憑證生命週期</li>
+      <li>Lambda · DynamoDB · API Gateway</li>
+      <li>Firebase Auth / App Check · Sign in with Apple</li>
+    </ul></div>
+    <div class="cap"><h4>交付流程</h4><ul>
+      <li>iOS：xcconfig 多環境建置 · QC / Production scheme 分流</li>
+      <li>Android：Gradle productFlavors · buildConfigField</li>
+      <li>雙平台環境切分一致性</li>
+      <li>TestFlight 版本發布</li>
+      <li>跨平台環境切分規範制定與技術指導</li>
+      <li>跨部門驗收 SOP 與問題追蹤 · OTA 更新流程</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>
+  <p>GitHub　<a href="https://github.com/cowton0627">github.com/cowton0627</a></p>
+  <p>本頁為個人工作經歷說明，內容不含任何前雇主之原始碼、內部端點、憑證或未公開規格。</p>
+</footer>
+</div>
+
+<script>
+const T0=2022,T1=2027,SPAN=(T1-T0)*12;
+const pos=s=>{const[y,m]=s.split('-').map(Number);return((y-T0)*12+(m-1))/SPAN*100;};
+
+const P=[
+{k:'A',short:'Mobile / IoT 整合',c:'var(--s1)',soft:'var(--s1-soft)',
+ name:'智慧家電 Mobile / IoT 整合',from:'2023-05',to:'2026-01',dur:'2 年 9 個月',
+ ctx:'第一代中控架構產品線。App 需同時面對中控主機、Router、BLE 偵測器與新風機四種角色，是整條產品線的使用者入口。',
+ scope:['負責 <b>iOS 端主要開發</b>，並擔任 App 與 Backend、Firmware、Router 之間的整合窗口',
+        '<b>裝置配網與綁定</b>：BLE 掃描發現 → Wi-Fi 佈建 → 設備綁定 → 房間／場域對應',
+        '<b>控制與狀態同步</b>：WebSocket 即時通道搭配 MQTT 狀態回報，處理連線中斷與重連',
+        '<b>異常處理</b>：釐清問題屬於 App、API、網路、憑證、Router 或裝置哪一層，再導向對應團隊'],
+ mile:[['2023-05','專案啟動，iOS / Android / 中控三端同期開案'],
+       ['2023-10','控制邏輯歷經 8 個版本迭代後定版'],
+       ['2023-12','中控主機控制邏輯與 MQTT 通訊格式定案'],
+       ['2024-01','Modbus RTU 協定整合，打通中控與設備'],
+       ['2025-03','版本 1.20 發布'],
+       ['2026-01','完成交接，轉入第二代產品線']],
+ stack:['UIKit','CoreBluetooth','Starscream WebSocket','async/await','Codable','DGCharts','Kingfisher','Modbus RTU'],
+ key:['CoreBluetooth','Starscream WebSocket']},
+
+{k:'B',short:'AWS IoT / MQTT',c:'var(--s2)',soft:'var(--s2-soft)',
+ name:'AWS IoT / MQTT 裝置通訊整合',from:'2023-04',to:'2026-07',dur:'3 年 4 個月',
+ ctx:'橫跨兩代產品的通訊基礎建設。第一代走中控轉發、第二代改為裝置直連雲端，兩種架構下的 Topic 設計與憑證模型都由此專案承接。',
+ scope:['建立並驗證 <b>Cloud ↔ Router ↔ Device ↔ App</b> 之間的控制與狀態回報流程',
+        '<b>MQTT Topic 與 Payload 設計</b>：跨多產品線的命名規劃與版本相容',
+        '<b>Device Shadow</b> 狀態一致性、<b>IoT Jobs</b> 任務下發',
+        '<b>裝置憑證與 Provisioning</b>：X.509 憑證簽發、輪替與生命週期管理',
+        '<b>連線異常排查</b>：跨不同網路環境的設備連線與斷線判定'],
+ mile:[['2023-04','建立 AWS IoT Core 環境，簽發第一張裝置憑證'],
+       ['2023-05','雲端架構定案（spec / schedule / architecture）'],
+       ['2023-07','AWS 與 Azure IoT Hub 成本與能力評估'],
+       ['2023-08','Lambda + DynamoDB 自動化控制；多產品 Topic 命名規劃'],
+       ['2023-09','Device Shadow、IoT Jobs 與憑證更新方案'],
+       ['2024-11','憑證 API、Topic 與 Payload 設計規範、系統使用規範成文'],
+       ['2025-12','設備佈建與憑證生命週期文件化'],
+       ['2026-07','第二代直連架構的 Topic 與命令狀態同步架構重新設計']],
+ stack:['AWS IoT Core','MQTT','Device Shadow','IoT Jobs','Lambda','DynamoDB','X.509 憑證','Provisioning','EMQX'],
+ key:['AWS IoT Core','MQTT','Device Shadow']},
+
+{k:'C',short:'QC / 版本交付',c:'var(--s3)',soft:'var(--s3-soft)',
+ name:'QC / Production 多環境與版本交付流程',from:'2023-10',to:'2026-07',dur:'2 年 10 個月',
+ ctx:'橫跨兩代 APP 產品的橫向職責。QC 與 Production 環境設定不一致是整合問題的常見來源，此專案把環境差異收斂到建置設定層 —— iOS 以 xcconfig 與 scheme 分流、Android 以 Gradle productFlavors 對齊同一套切分，讓兩平台的測試版與正式版都可重複驗證。',
+ scope:['<b>iOS 多環境建置</b>：xcconfig 三組 build configuration（Debug-QC / Release-QC / Release-Prod）搭配 QC、Production 兩支 scheme，REST 與 WebSocket 端點依環境自動切換',
+        '<b>Android 對齊</b>：訂定 Gradle <span class="mono" style="font-size:12.5px">productFlavors</span>（qc / prod）搭配 <span class="mono" style="font-size:12.5px">buildConfigField</span>、<span class="mono" style="font-size:12.5px">versionNameSuffix</span> 的做法，指導 Android 工程師於多模組專案實作',
+        '<b>雙平台一致性</b>：定義兩平台共用的環境切分規範，確保同一組 QC / Production 端點與版本識別在 iOS、Android 行為一致，避免 QA 測到不同環境',
+        '<b>TestFlight 版本發布</b>與 release 前確認',
+        '<b>跨部門驗收</b>：與 Mobile、Backend、Firmware、QA 協作進行版本驗證與問題追蹤'],
+ mile:[['2023-10','各模組驗收報告制度化（系統設置、帳號管理）'],
+       ['2023-11','User App iOS / Android 驗收報告'],
+       ['2024-01','建立跨部門驗收 SOP'],
+       ['2024-06','中控與 QDS 端 API / App 驗收'],
+       ['2026-04','驗收評比標準改版，納入測試題目'],
+       ['2026-06','iOS QC / Prod scheme 與三組 build configuration 上線，同週指導 Android 端以 productFlavors 對齊'],
+       ['2026-07','OTA 更新鎖定設計；正式版打包發布']],
+ stack:['xcconfig','Xcode Scheme','Gradle productFlavors','buildConfigField','TestFlight','Build Configuration','OTA','驗收 SOP'],
+ key:['xcconfig','Gradle productFlavors']}
+];
+
+const CTX=[
+ {name:'前一代空氣品質 App（BLE only）',from:'2022-04',to:'2023-07'},
+ {name:'中控與 Router 架構評估',from:'2022-07',to:'2023-01'},
+ {name:'第二代直連架構產品線',from:'2026-02',to:'2026-08'}
+];
+
+let h='<div class="axis">';
+for(let y=T0;y<=T1;y++)h+=`<div class="ytick mono" style="left:${pos(y+'-01')}%">${y===T1?'':y}</div>`;
+h+='</div><div class="grid">';
+for(let y=T0;y<=T1;y++)h+=`<div class="gline" style="left:${pos(y+'-01')}%"></div>`;
+h+='</div><div class="lanes">';
+P.forEach(p=>{
+ h+=`<div class="lane"><div class="lname"><span class="swatch" style="background:${p.c}"></span>${p.short}</div><div class="track">`;
+ h+=`<div class="bar" style="left:${pos(p.from)}%;width:${pos(p.to)-pos(p.from)}%;background:${p.soft};border:1.5px solid ${p.c}"></div>`;
+ p.mile.forEach(m=>{h+=`<button class="dot" style="left:${pos(m[0])}%;background:${p.c}" data-d="${m[0]}" data-t="${m[1]}"></button>`;});
+ h+='</div></div>';
+});
+CTX.forEach(c=>{
+ h+=`<div class="lane" style="height:30px"><div class="lname" style="color:var(--muted);font-size:11.5px">${c.name}</div><div class="track" style="height:30px">`;
+ h+=`<div class="bar ctx" style="left:${pos(c.from)}%;width:${pos(c.to)-pos(c.from)}%"></div></div></div>`;
+});
+h+='</div><div class="tip" id="tip"></div>';
+document.getElementById('chart').innerHTML=h;
+document.getElementById('legend').innerHTML=
+ P.map(p=>`<span><i class="swatch" style="background:${p.c}"></i>${p.short}</span>`).join('')+
+ `<span><i class="swatch" style="background:var(--ctx-soft);border:1px solid var(--ctx)"></i>產品世代脈絡</span>`;
+
+const tip=document.getElementById('tip'),chart=document.getElementById('chart');
+function show(el){
+ tip.innerHTML=`<span class="d mono">${el.dataset.d}</span>${el.dataset.t}`;
+ tip.classList.add('on');
+ const cr=chart.getBoundingClientRect(),r=el.getBoundingClientRect();
+ let x=r.left-cr.left+r.width/2-tip.offsetWidth/2;
+ x=Math.max(4,Math.min(x,cr.width-tip.offsetWidth-4));
+ tip.style.left=x+'px';tip.style.top=(r.top-cr.top-tip.offsetHeight-9)+'px';
+}
+chart.addEventListener('mouseover',e=>{if(e.target.classList.contains('dot'))show(e.target);});
+chart.addEventListener('focusin',e=>{if(e.target.classList.contains('dot'))show(e.target);});
+chart.addEventListener('mouseout',e=>{if(e.target.classList.contains('dot'))tip.classList.remove('on');});
+chart.addEventListener('focusout',()=>tip.classList.remove('on'));
+
+document.getElementById('projects').innerHTML=P.map(p=>`
+ <article class="proj" style="--pc:${p.c}">
+  <div class="phead">
+    <h3>${p.name}</h3>
+    <span class="pdate mono">${p.from.replace('-',' / ')} – ${p.to.replace('-',' / ')}</span>
+    <span class="pdur">${p.dur}</span>
+  </div>
+  <p class="pctx">${p.ctx}</p>
+  <div class="grid2">
+    <div class="blk"><h4>負責範圍</h4><ul>${p.scope.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+    <div class="blk"><h4>推進歷程</h4><ul class="mile">${p.mile.map(m=>`<li><time class="mono">${m[0]}</time><span>${m[1]}</span></li>`).join('')}</ul></div>
+  </div>
+  <div class="stack">${p.stack.map(s=>`<span class="chip${p.key.includes(s)?' k':''}">${s}</span>`).join('')}</div>
+ </article>`).join('');
+</script>
